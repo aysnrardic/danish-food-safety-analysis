@@ -1,182 +1,172 @@
 # Behind the Smiley
 
-### Danish Food Safety Inspection Analysis
+# Danish Food Safety Analysis
 
-Final Group Project — Introduction to Data Analytics  
-ReDI School Denmark | December 2026
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
+![Jupyter Notebook](https://img.shields.io/badge/Jupyter_Notebook-F37626?style=flat-square&logo=jupyter&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat-square)
+![Data Analytics](https://img.shields.io/badge/Data_Analytics-0078D4?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen?style=flat-square)
+
+Final group project — Introduction to Data Analytics, ReDI School Denmark | December 2026
 
 ## Project Overview
 
-In Denmark, food inspection results are publicly available through FindSmiley, a platform provided by the Danish Veterinary and Food Administration (Fødevarestyrelsen).
+This project explores food safety inspection results in Denmark using real-world data published by the Danish Veterinary and Food Administration (Fødevarestyrelsen) through the FindSmiley platform.
 
-Our project explores food safety inspection outcomes across four supermarket chains that are part of everyday grocery shopping in Denmark:
+The analysis focuses on four supermarket chains in Denmark and explores their food safety inspection results, identifying patterns and differences between the selected chains.
 
-- Netto
-- REMA 1000
-- Lidl
-- 365discount
+The project was developed as part of the Introduction to Data Analytics course at ReDI School Denmark and presented during the final group project presentations on 15 December 2026.
 
-The aim is to understand overall inspection performance, consistency and what happens following a negative inspection result.
+## Project Motivation
 
-## Tools & Technologies
+During my culinary training at Hotel- og Restaurantskolen in Denmark, I developed an interest in food safety, hygiene standards and professional kitchen practices.
 
-![Python](https://img.shields.io/badge/Python-2856A3?style=flat-square&logo=python&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-2856A3?style=flat-square&logo=pandas&logoColor=white)
-![Jupyter Notebook](https://img.shields.io/badge/Jupyter_Notebook-2856A3?style=flat-square&logo=jupyter&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-2856A3?style=flat-square)
-![VS Code](https://img.shields.io/badge/VS_Code-4C5969?style=flat-square)
+This project provided an opportunity to connect that knowledge with my growing interest in data analytics and explore how publicly available data can support a better understanding of food safety performance.
 
-## Dataset
+## Project Objectives
 
-The original dataset contains information about food businesses, inspection dates and inspection results.
-
-| Data Preparation Stage             | Records |
-| ---------------------------------- | ------: |
-| Original dataset                   |  58,907 |
-| Grocery store records              |  11,792 |
-| Selected supermarket chain records |   1,506 |
-
-Each inspection unit contains up to four recorded inspection results.
-
-For this analysis:
-
-- Code 1 represents an inspection without remarks.
-- Codes 2–4 are grouped as negative inspection results.
-
-## Project Workflow
-
-1. Data exploration and understanding
-2. Data filtering and preparation
-3. Data cleaning and standardisation
-4. Data quality checks and validation
-5. Exploratory data analysis
-6. Data visualisation and interpretation
-7. Data storytelling and final presentation
-
-## Research Questions & Key Findings
-
-### RQ1 — Overall Inspection Performance
-
-**Which supermarket chain has the highest percentage of inspections without remarks?**
-
-![Overall inspection results](visualizations/rq1_results.png)
-
-Across all four supermarket chains, 4,705 out of 5,076 recorded inspections (92.7%) were without remarks.
-
-| Supermarket | Inspections Without Remarks |
-| ----------- | --------------------------: |
-| REMA 1000   |                       94.2% |
-| Netto       |                       92.9% |
-| Lidl        |                       92.3% |
-| 365discount |                       91.0% |
-
-All four chains had more than 90% of recorded inspections without remarks.
-
-### RQ2 — Consistency
-
-**How common are repeated negative inspection results?**
-
-![Repeated negative inspection results](visualizations/rq2_results.png)
-
-This analysis includes only inspection units with all four results available. Repeated negative results are defined as two or more negative outcomes, which do not need to be consecutive.
-
-| Supermarket | Repeated Negative Results |
-| ----------- | ------------------------: |
-| REMA 1000   |                      4.7% |
-| Netto       |                      3.3% |
-| 365discount |                      3.2% |
-| Lidl        |                      2.2% |
-
-Repeated negative results were uncommon across all four chains.
-
-Interestingly, REMA 1000 had the highest percentage of inspections without remarks in RQ1, but also the highest percentage of repeated negative results in RQ2.
-
-These findings highlight the importance of examining performance from different perspectives.
-
-### RQ3 — What Happens Next?
-
-**What happens at the next recorded inspection after a negative result?**
-
-![Inspection outcomes following a negative result](visualizations/rq3_results.png)
-
-| Next Inspection Outcome | Comparisons | Percentage |
-| ----------------------- | ----------: | ---------: |
-| Without remarks         |         327 |      91.9% |
-| Negative again          |          29 |       8.1% |
-| Total                   |         356 |       100% |
-
-Most negative inspection results were followed by an inspection without remarks.
-
-This describes an observed pattern and does not establish a causal relationship.
-
-## Conclusion
-
-The analysis shows generally positive inspection outcomes across the four selected supermarket chains.
-
-Repeated negative results were uncommon, and most negative inspections were followed by a result without remarks.
-
-Looking at overall performance, consistency and subsequent inspection outcomes together provides a more complete understanding than relying on a single percentage.
-
-## Limitations
-
-- The analysis covers only four selected supermarket chains.
-- Each inspection unit contains up to four recorded inspection results.
-- Inspection histories do not necessarily cover the same time period.
-- Supermarket chains have different numbers of records and available inspection results.
-- Inspection units do not necessarily represent unique physical stores.
-- Inspection frequency and areas inspected may differ.
-- The findings are descriptive and do not establish which supermarket chain is safest.
-
-## Repository Structure
-
-    danish-food-safety-analysis/
-    ├── data/
-    ├── notebooks/
-    │   └── food_safety_analysis.ipynb
-    ├── src/
-    │   └── food_safety_analysis.py
-    ├── visualizations/
-    │   ├── rq1_results.png
-    │   ├── rq2_results.png
-    │   └── rq3_results.png
-    ├── requirements.txt
-    ├── .gitignore
-    └── README.md
-
-## How to Run the Analysis
-
-Install the required Python libraries:
-
-    python -m pip install -r requirements.txt
-
-Download the original dataset from FindSmiley and place the Excel file in the data folder as Smileydata.xlsx.
-
-### Option 1 — Jupyter Notebook
-
-Open the [Food Safety Analysis Notebook](notebooks/food_safety_analysis.ipynb) and run all cells in order.
-
-### Option 2 — Python Script
-
-Run the [Python analysis script](src/food_safety_analysis.py) directly from the project root:
-
-    python src/food_safety_analysis.py
-
-Both versions perform the same analysis and generate the three research question visualisations.
-
-The generated charts are saved in the visualizations folder.
-
-A newer dataset may produce different results because the source data is regularly updated.
+- Work with an authentic, real-world dataset.
+- Clean and prepare raw data for analysis.
+- Explore food safety inspection results across selected supermarket chains.
+- Identify patterns and differences in inspection outcomes.
+- Communicate findings through clear data visualisations.
+- Develop practical experience in collaborative data analytics.
 
 ## Data Source
 
-Danish Veterinary and Food Administration (Fødevarestyrelsen)
+The dataset was obtained from FindSmiley, the official Danish food inspection platform.
 
-[FindSmiley — Official Website](https://www.findsmiley.dk/)
+**Source:** Danish Veterinary and Food Administration (Fødevarestyrelsen)
 
-## Project Context & Acknowledgements
+**Website:** [FindSmiley](https://www.findsmiley.dk/)
 
-This project was completed as part of the Introduction to Data Analytics course at ReDI School Denmark.
+The dataset contains information about food businesses and their inspection history, including inspection dates and results.
 
-The project was presented during the final group project presentation session on 15 December 2026.
+The original dataset is not included in this repository. It can be obtained from the official data provider.
 
-All analysis and findings are intended for educational purposes.
+## Data Analytics Workflow
+
+### 1. Data Understanding
+
+- Exploring the original dataset and its structure.
+- Understanding column names and inspection result categories.
+- Identifying relevant variables for the analysis.
+- Understanding the Danish food inspection system.
+
+### 2. Data Cleaning and Preparation
+
+- Identifying missing values.
+- Checking data types and date formats.
+- Validating inspection results.
+- Checking the chronological order of inspection dates.
+- Filtering relevant businesses and supermarket chains.
+- Preparing the dataset for further analysis.
+
+### 3. Exploratory Data Analysis
+
+- Exploring the distribution of inspection results.
+- Comparing inspection outcomes across selected supermarket chains.
+- Identifying patterns and differences in the available data.
+- Summarising relevant findings.
+
+### 4. Data Visualisation
+
+- Creating charts to communicate inspection results.
+- Comparing supermarket chains visually.
+- Presenting findings in a clear and accessible format.
+
+### 5. Data Storytelling
+
+- Connecting analytical findings with the research objectives.
+- Communicating results and limitations.
+- Collaborating on the final group presentation.
+
+## Tools and Technologies
+
+- **Python** — Data processing and analysis
+- **Pandas** — Data manipulation, cleaning and exploration
+- **Matplotlib** — Data visualisation
+- **Jupyter Notebook** — Interactive data analysis and documentation
+- **Visual Studio Code** — Development environment
+- **Git and GitHub** — Version control and project documentation
+
+## Repository Contents
+
+The repository includes:
+
+- Jupyter Notebook containing the data analysis workflow.
+- Python script containing the analytical code.
+- Data visualisations created during the project.
+- Project documentation.
+
+## How to Run
+
+Python 3 is required.
+
+Install the main Python libraries:
+
+    pip install pandas matplotlib jupyter
+
+Download the original dataset from the official data source and update the file path in the notebook or Python script if necessary.
+
+Open the Jupyter Notebook in Jupyter or Visual Studio Code and run the cells in order.
+
+## Skills Developed
+
+- Data cleaning and data wrangling
+- Exploratory data analysis (EDA)
+- Data validation
+- Data filtering and aggregation
+- Working with real-world datasets
+- Data visualisation
+- Analytical thinking
+- Data storytelling
+- Team collaboration
+- Version control
+
+## Project Limitations
+
+The analysis focuses on selected supermarket chains and the inspection records available in the dataset.
+
+The findings should not be interpreted as a complete assessment of all food businesses in Denmark.
+
+Differences in inspection frequency, available inspection history and data coverage should be considered when interpreting the results.
+
+## Future Development
+
+Possible extensions of the project include:
+
+- Expanding the analysis to additional supermarket chains.
+- Comparing different food business categories.
+- Exploring geographical differences in inspection outcomes.
+- Investigating changes in food safety performance over time.
+- Exploring the relationship between inspection frequency and inspection results.
+- Developing an interactive dashboard for further data exploration.
+
+## Educational Context
+
+**Programme:** Introduction to Data Analytics
+
+**Institution:** ReDI School of Digital Integration Denmark
+
+**Course duration:** 12 weeks
+
+**Project type:** Final group project
+
+**Presentation date:** 15 December 2026
+
+## Author
+
+Aysenur Ardic
+
+This repository documents my work and learning experience as part of a collaborative data analytics project.
+
+[GitHub Profile](https://github.com/aysnrardic)
+
+## Acknowledgements
+
+- ReDI School of Digital Integration Denmark
+- Course mentors and project team members
+- Danish Veterinary and Food Administration (Fødevarestyrelsen) for providing publicly available food inspection data
