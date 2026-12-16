@@ -133,6 +133,8 @@ Looking at overall performance, consistency and subsequent inspection outcomes t
     ├── data/
     ├── notebooks/
     │   └── food_safety_analysis.ipynb
+    ├── src/
+    │   └── food_safety_analysis.py
     ├── visualizations/
     │   ├── rq1_results.png
     │   ├── rq2_results.png
@@ -145,17 +147,23 @@ Looking at overall performance, consistency and subsequent inspection outcomes t
 
 Install the required Python libraries:
 
-    pip install -r requirements.txt
+    python -m pip install -r requirements.txt
 
 Download the original dataset from FindSmiley and place the Excel file in the data folder as Smileydata.xlsx.
 
-Open the notebook:
+### Option 1 — Jupyter Notebook
 
-[Food Safety Analysis Notebook](notebooks/food_safety_analysis.ipynb)
+Open the [Food Safety Analysis Notebook](notebooks/food_safety_analysis.ipynb) and run all cells in order.
 
-Run all cells in order.
+### Option 2 — Python Script
 
-The visualisations are generated automatically and saved in the visualizations folder.
+Run the [Python analysis script](src/food_safety_analysis.py) directly from the project root:
+
+    python src/food_safety_analysis.py
+
+Both versions perform the same analysis and generate the three research question visualisations.
+
+The generated charts are saved in the visualizations folder.
 
 A newer dataset may produce different results because the source data is regularly updated.
 
